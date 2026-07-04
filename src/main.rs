@@ -16,6 +16,19 @@ fn main() {
             continue;
         }
 
+        if command.starts_with("type ") {
+            let arr = ["type", "echo", "exit"];
+            let inp = &command[5..];
+
+            if arr.contains(&inp) {
+                println!("{} is a shell builtin", &inp);
+            } else {
+                println!("{} not found", &inp);
+            }
+
+            continue;
+        }
+
         println!("{}: command not found", command.trim());
     }
 }
