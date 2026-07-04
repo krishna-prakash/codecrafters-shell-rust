@@ -13,6 +13,7 @@ fn main() {
 
         if command.starts_with("echo ") {
             println!("{}", &command[5..]);
+            break;
         }
 
         println!("{}: command not found", command.trim());
