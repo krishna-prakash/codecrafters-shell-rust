@@ -21,9 +21,10 @@ fn main() {
             } else {
                 println!("{} not found", arg);
             }
+        } else {
+            println!("{}: command not found", command.trim());
         }
 
 
-        println!("{}: command not found", command.trim());
     }
 }
