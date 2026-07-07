@@ -9,25 +9,20 @@ fn main() {
         command = command.trim().to_string();
         if command == "exit" {
             break;
-        }
-
-        if command.starts_with("echo ") {
+        } else if  command.starts_with("echo ") {
             println!("{}", &command[5..]);
-            continue;
-        }
+        } else if command.starts_with("type ") {
+            let arg = &command[5..];
 
-        if command.starts_with("type ") {
-            let arr = ["type", "echo", "exit"];
-            let inp = &command[5..];
-
-            if arr.contains(&inp) {
-                println!("{} is a shell builtin", &inp);
+            if arg == "exit" || arg == "echo" || arg == "type" {
+                println!("{} is a shell builtin", arg);
+            } else if let Ok(path) = which::which(arg) {
+                println!("{arg} is {}", path.display());
             } else {
-                println!("{} not found", &inp);
+                println!("{} not found", arg);
             }
-
-            continue;
         }
+
 
         println!("{}: command not found", command.trim());
     }
