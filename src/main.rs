@@ -1,30 +1,14 @@
-use std::{io::{self, Write}};
+
+use std::process;
+
+use codecrafters_shell::run;
 
 fn main() {
-    loop {
-        print!("$ ");
-        io::stdout().flush().unwrap();
-        let mut command = String::new();
-        io::stdin().read_line(&mut command).unwrap();
-        command = command.trim().to_string();
-        if command == "exit" {
-            break;
-        } else if  command.starts_with("echo ") {
-            println!("{}", &command[5..]);
-        } else if command.starts_with("type ") {
-            let arg = &command[5..];
-
-            if arg == "exit" || arg == "echo" || arg == "type" {
-                println!("{} is a shell builtin", arg);
-            } else if let Ok(path) = which::which(arg) {
-                println!("{arg} is {}", path.display());
-            } else {
-                println!("{} not found", arg);
-            }
-        } else {
-            println!("{}: command not found", command.trim());
+    match run() {
+        Ok(()) => process::exit(0),
+        Err(error) => {
+            eprintln!("Error: ${error}");
+            process::exit(1)
         }
-
-
-    }
+    };
 }
