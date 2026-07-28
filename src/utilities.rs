@@ -9,5 +9,5 @@ pub fn get_user_input() -> Result<String> {
 }
 
 pub fn print_error(message: impl Display) {
-    eprint!("{message}");
+    eprintln!("{message}");
 }
