@@ -1,10 +1,11 @@
 pub mod utilities;
 mod errors;
 mod commands;
+mod echo;
 
 use anyhow::Result;
 
-use crate::{commands::Commands, errors::CustomErrors, utilities::{exit, get_user_command, print_error, print_prompt}};
+use crate::{commands::Commands, echo::echo, errors::CustomErrors, utilities::{exit, get_user_command, print_error, print_prompt}};
 
 pub fn run() -> Result<()> {
     loop {
@@ -12,6 +13,7 @@ pub fn run() -> Result<()> {
         let command = get_user_command()?;
         
         match command {
+            Commands::Echo(arguments) => echo(arguments),
             Commands::Exit => exit(0), 
             Commands::NotFound(command_string) => {
                 let error_message = CustomErrors::CommandNotFound(command_string);

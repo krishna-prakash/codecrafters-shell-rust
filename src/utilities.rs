@@ -21,7 +21,10 @@ pub fn print_prompt() {
 
 pub fn get_user_command() -> Result<Commands> {
     let user_input = get_user_input()?;
-    let command = Commands::from(user_input.as_str());
+    let mut split_user_input = user_input.split_whitespace();
+    let command = split_user_input.next().unwrap_or(" ").to_owned();
+    let arguments = split_user_input.map(ToOwned::to_owned).collect::<Vec<String>>();
+    let command = Commands::from((command, arguments));
     
     Ok(command)
 }
@@ -29,3 +32,4 @@ pub fn get_user_command() -> Result<Commands> {
 pub fn exit(code: i32) {
     process::exit(code);
 }
+

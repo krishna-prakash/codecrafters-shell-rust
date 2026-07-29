@@ -1,13 +1,15 @@
 pub enum Commands {
+    Echo(Vec<String>),
     Exit,
     NotFound(String)
 }
 
-impl From<&str> for Commands {
-    fn from(user_input: &str) -> Self {
-        match user_input {
+impl From<(String, Vec<String>)> for Commands {
+    fn from((command, arguments): (String, Vec<String>)) -> Self {
+        match command.as_str() {
+            "echo" => Self::Echo(arguments),
             "exit" => Self::Exit,
-            _ => Commands::NotFound(user_input.to_owned())
+            _ => Commands::NotFound(command)
         }
     }
 }
