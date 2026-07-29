@@ -1,17 +1,26 @@
-mod utilities;
+pub mod utilities;
 mod errors;
-use std::io::{self, Write};
+mod commands;
 
 use anyhow::Result;
 
-use crate::{errors::CustomErrors, utilities::{get_user_input, print_error}};
+use crate::{commands::Commands, errors::CustomErrors, utilities::{exit, get_user_command, print_error, print_prompt}};
 
 pub fn run() -> Result<()> {
-    print!("$ ");
-    io::stdout().flush().unwrap();
-    let user_input = get_user_input()?;
-    let error_message = CustomErrors::CommandNotFound(user_input);
-    print_error(error_message);
+    loop {
+        print_prompt();
+        let command = get_user_command()?;
+        
+        match command {
+            Commands::Exit => exit(0), 
+            Commands::NotFound(command_string) => {
+                let error_message = CustomErrors::CommandNotFound(command_string);
+                print_error(error_message);
+            } 
+        }
 
+    }
+
+    #[allow(unreachable_code)]
     Ok(())
 }
