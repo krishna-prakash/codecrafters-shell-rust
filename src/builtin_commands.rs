@@ -1,17 +1,19 @@
-pub enum Commands {
+pub mod echo;
+pub mod builtin_types;
+pub enum BuiltinCommands {
     Echo(Vec<String>),
     Type(Vec<String>),
     Exit,
     NotFound(String)
 }
 
-impl From<(String, Vec<String>)> for Commands {
+impl From<(String, Vec<String>)> for BuiltinCommands {
     fn from((command, arguments): (String, Vec<String>)) -> Self {
         match command.as_str() {
             "echo" => Self::Echo(arguments),
             "type" => Self::Type(arguments),
             "exit" => Self::Exit,
-            _ => Commands::NotFound(command)
+            _ => BuiltinCommands::NotFound(command)
         }
     }
 }

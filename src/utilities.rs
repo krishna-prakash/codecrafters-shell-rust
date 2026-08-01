@@ -1,8 +1,8 @@
-use std::{fmt::Display, io::{self, Write}, process};
+use std::{env::{self, split_paths}, fmt::Display, io::{self, Write}, path::PathBuf, process};
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 
-use crate::commands::Commands;
+use crate::builtin_commands::{BuiltinCommands};
 
 pub fn get_user_input() -> Result<String> {
     let mut user_input = String::new();
@@ -19,12 +19,12 @@ pub fn print_prompt() {
     io::stdout().flush().unwrap();
 }
 
-pub fn get_user_command() -> Result<Commands> {
+pub fn get_user_command() -> Result<BuiltinCommands> {
     let user_input = get_user_input()?;
     let mut split_user_input = user_input.split_whitespace();
     let command = split_user_input.next().unwrap_or(" ").to_owned();
     let arguments = split_user_input.map(ToOwned::to_owned).collect::<Vec<String>>();
-    let command = Commands::from((command, arguments));
+    let command = BuiltinCommands::from((command, arguments));
     
     Ok(command)
 }
@@ -33,3 +33,16 @@ pub fn exit(code: i32) {
     process::exit(code);
 }
 
+pub fn get_path() -> Result<Vec<PathBuf>> {
+    let path = env::var("PATH").context("reading the path")?;
+    let split_paths = split_paths(&path)
+        .map(|path| 
+            if path.is_file(){ 
+                bail!("Path environment is malformed") 
+            } else { 
+                Ok(path) 
+            });
+
+
+    split_paths.collect()
+}

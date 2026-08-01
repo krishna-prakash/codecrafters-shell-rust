@@ -1,23 +1,22 @@
 pub mod utilities;
 mod errors;
-pub mod commands;
-mod echo;
-mod builtin_types;
+pub mod builtin_commands;
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 
-use crate::{builtin_types::builtin_type, commands::Commands, echo::echo, errors::CustomErrors, utilities::{exit, get_user_command, print_error, print_prompt}};
+use crate::{builtin_commands::{BuiltinCommands, builtin_types::builtin_type, echo::echo}, errors::CustomErrors, utilities::{exit, get_path, get_user_command, print_error, print_prompt}};
 
 pub fn run() -> Result<()> {
+    let path = get_path().context("getting paths")?;
     loop {
         print_prompt();
         let command = get_user_command()?;
         
         match command {
-            Commands::Echo(arguments) => echo(arguments),
-            Commands::Type(arguments) => builtin_type(arguments), 
-            Commands::Exit => exit(0), 
-            Commands::NotFound(command_string) => {
+            BuiltinCommands::Echo(arguments) => echo(&arguments),
+            BuiltinCommands::Type(arguments) => builtin_type(arguments, path.clone()), 
+            BuiltinCommands::Exit => exit(0), 
+            BuiltinCommands::NotFound(command_string) => {
                 let error_message = CustomErrors::CommandNotFound(command_string);
                 print_error(error_message);
             } 
