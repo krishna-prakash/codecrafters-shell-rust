@@ -14,7 +14,7 @@ pub fn run() -> Result<()> {
         
         match command {
             BuiltinCommands::Echo(arguments) => echo(&arguments),
-            BuiltinCommands::Type(arguments) => builtin_type(arguments, path.clone()), 
+            BuiltinCommands::Type(arguments) => builtin_type(arguments, &path), 
             BuiltinCommands::Exit => exit(0), 
             BuiltinCommands::NotFound(command_string) => {
                 let error_message = CustomErrors::CommandNotFound(command_string);
