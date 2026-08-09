@@ -4,7 +4,7 @@ pub enum BuiltinCommands {
     Echo(Vec<String>),
     Type(Vec<String>),
     Exit,
-    NotFound(String)
+    NotFound(String, Vec<String>)
 }
 
 impl From<(String, Vec<String>)> for BuiltinCommands {
@@ -13,7 +13,7 @@ impl From<(String, Vec<String>)> for BuiltinCommands {
             "echo" => Self::Echo(arguments),
             "type" => Self::Type(arguments),
             "exit" => Self::Exit,
-            _ => BuiltinCommands::NotFound(command)
+            _ => BuiltinCommands::NotFound(command, arguments)
         }
     }
 }

@@ -1,4 +1,4 @@
-use std::{env::{self, split_paths}, fmt::Display, fs::DirEntry, io::{self, Write}, path::PathBuf, process};
+use std::{env::{self, split_paths}, fmt::Display, fs::DirEntry, io::{self, Write}, os::unix::fs::MetadataExt, path::PathBuf, process};
 
 use anyhow::{Context, Result, bail};
 
@@ -67,4 +67,20 @@ pub fn find_file(name: &str, paths: &[PathBuf]) -> Option<DirEntry> {
     }
 
     None
+}
+
+pub fn find_executable_file(name: &str, paths: &[PathBuf]) -> Option<DirEntry> {
+    let dir_entry = find_file(name, paths)?;
+    let metadata = dir_entry.metadata().ok()?;
+    let mode = metadata.mode();
+    let user_exec    = mode & 0o100 != 0;
+    let group_exec    = mode & 0o010 != 0;
+    let other_exec    = mode & 0o001 != 0;
+
+    if user_exec && group_exec && other_exec {
+        Some(dir_entry)
+    } else {
+        None
+    }
+
 }
