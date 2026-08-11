@@ -1,6 +1,6 @@
 use std::{path::PathBuf};
 
-use crate::{builtin_commands::{BuiltinCommands, echo::echo}, utilities::{find_executable_file}};
+use crate::{builtin_commands::{BuiltinCommands, echo::echo}, utilities::{find_executable_file, find_file}};
 
 pub fn builtin_type(arguments: Vec<String>, paths:  &[PathBuf]) {
     let command_input = arguments.first().cloned().unwrap_or_default();
@@ -10,7 +10,7 @@ pub fn builtin_type(arguments: Vec<String>, paths:  &[PathBuf]) {
     message.push(command_input.clone());
 
     if matches!(command, BuiltinCommands::NotFound(_, _)) {
-        if let Some(dir_entry) = find_executable_file(&command_input, paths) {
+        if let Some(dir_entry) = find_file(&command_input, paths) {
             let path_buf = dir_entry.path();
             let path = path_buf.into_os_string().into_string().unwrap_or("Unknown path".to_owned());
     
