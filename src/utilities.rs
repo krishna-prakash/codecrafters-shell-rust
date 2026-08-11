@@ -40,9 +40,10 @@ pub fn get_path() -> Result<Vec<PathBuf>> {
             if path.is_file(){ 
                 bail!("Path environment is malformed") 
             } else { 
+                println!("{:?}", path);
                 Ok(path) 
             });
-
+        
 
     split_paths.collect()
 }
