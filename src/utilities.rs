@@ -61,7 +61,7 @@ pub fn find_file(name: &str, paths: &[PathBuf]) -> Option<DirEntry> {
 
             let file_name = dir_entry.file_name();
 
-            if name == file_name && if_exe(&dir_entry) {
+            if name == file_name && if_executable(&dir_entry) {
                 return Some(dir_entry);
             }
         }
@@ -70,7 +70,7 @@ pub fn find_file(name: &str, paths: &[PathBuf]) -> Option<DirEntry> {
     None
 }
 
-pub fn if_exe(dir_entry: &DirEntry) -> bool {
+pub fn if_executable(dir_entry: &DirEntry) -> bool {
     let Ok(metadata ) = dir_entry.metadata() else {
         return false
     };
@@ -85,20 +85,4 @@ pub fn if_exe(dir_entry: &DirEntry) -> bool {
     } else {
         false
     }
-}
-
-pub fn find_executable_file(name: &str, paths: &[PathBuf]) -> Option<DirEntry> {
-    let dir_entry = find_file(name, paths)?;
-    let metadata = dir_entry.metadata().ok()?;
-    let mode = metadata.mode();
-    let user_exec    = mode & 0o100 != 0;
-    let group_exec    = mode & 0o010 != 0;
-    let other_exec    = mode & 0o001 != 0;
-
-    if user_exec && group_exec && other_exec {
-        Some(dir_entry)
-    } else {
-        None
-    }
-
 }
