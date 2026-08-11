@@ -1,10 +1,8 @@
-use std::{fs::DirEntry, os::unix::process::CommandExt};
+use std::{fs::DirEntry};
 
 pub fn run_executable(executable: DirEntry, arguments: Vec<String>) {
     let exe = executable.file_name();
     let mut  command  = std::process::Command::new(exe);
-    // println!("{:?}", arguments);
-    // println!("file name {:?}", executable.file_name());
     command.args(arguments);
     let Ok(mut child_process) = command.spawn() else {
         return;

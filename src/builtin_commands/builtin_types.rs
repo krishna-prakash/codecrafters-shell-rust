@@ -1,6 +1,6 @@
-use std::{os::unix::fs::MetadataExt, path::PathBuf};
+use std::{path::PathBuf};
 
-use crate::{builtin_commands::{BuiltinCommands, echo::echo}, utilities::{exit, find_executable_file, find_file}};
+use crate::{builtin_commands::{BuiltinCommands, echo::echo}, utilities::{find_executable_file}};
 
 pub fn builtin_type(arguments: Vec<String>, paths:  &[PathBuf]) {
     let command_input = arguments.first().cloned().unwrap_or_default();
