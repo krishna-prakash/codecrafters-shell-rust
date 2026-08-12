@@ -14,10 +14,9 @@ pub fn run() -> Result<()> {
         let command = get_user_command()?;
         
         match command {
-            BuiltinCommands::Pwd(command_string) => {
-                if let Some(exe) = find_file(&command_string, &path) {
-                    run_executable::run_executable(exe, None);
-                }
+            BuiltinCommands::Pwd => {
+                let current_dir = std::env::current_dir().unwrap();
+                println!("{:?}", current_dir.display());
             },
             BuiltinCommands::Echo(arguments) => echo(&arguments),
             BuiltinCommands::Type(arguments) => builtin_type(arguments, &path), 
