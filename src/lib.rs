@@ -14,12 +14,17 @@ pub fn run() -> Result<()> {
         let command = get_user_command()?;
         
         match command {
+            BuiltinCommands::Pwd(command_string) => {
+                if let Some(exe) = find_file(&command_string, &path) {
+                    run_executable::run_executable(exe, None);
+                }
+            },
             BuiltinCommands::Echo(arguments) => echo(&arguments),
             BuiltinCommands::Type(arguments) => builtin_type(arguments, &path), 
             BuiltinCommands::Exit => exit(0), 
             BuiltinCommands::NotFound(command_string, arguments) => {
                 if let Some(executable) = find_file(&command_string, &path) {
-                    run_executable::run_executable(executable, arguments);
+                    run_executable::run_executable(executable, Some(arguments));
                 } else {
                     let error_message = CustomErrors::CommandNotFound(command_string);
                     print_error(error_message);
