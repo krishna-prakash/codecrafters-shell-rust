@@ -16,7 +16,7 @@ pub fn run() -> Result<()> {
         match command {
             BuiltinCommands::Pwd => {
                 let current_dir = std::env::current_dir().unwrap();
-                println!("{:?}", current_dir.display());
+                println!("{}", current_dir.display());
             },
             BuiltinCommands::Echo(arguments) => echo(&arguments),
             BuiltinCommands::Type(arguments) => builtin_type(arguments, &path), 
