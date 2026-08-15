@@ -26,7 +26,7 @@ pub fn run() -> Result<()> {
                 if p == true {
                     std::env::set_current_dir(first)?;
                 } else {
-                    println!("cd: {}: No such file or directory found", first);
+                    println!("cd: {}: No such file or directory", first);
                 }
             } 
             BuiltinCommands::Echo(arguments) => echo(&arguments),
