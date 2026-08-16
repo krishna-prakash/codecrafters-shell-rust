@@ -20,8 +20,9 @@ pub fn run() -> Result<()> {
             },
             BuiltinCommands::Cd(arguments) => {
                 // find if the arguments shared are valid
-                let mut args = arguments.iter();
-                let first = args.next().unwrap();
+                // let mut args = arguments.iter();
+                // let first = args.next().unwrap();
+                let first = arguments.first().unwrap();
                 let p = std::fs::exists(first).unwrap();
                 if p == true {
                     std::env::set_current_dir(first)?;
