@@ -19,15 +19,10 @@ pub fn run() -> Result<()> {
                 println!("{}", current_dir.display());
             },
             BuiltinCommands::Cd(arguments) => {
-                // find if the arguments shared are valid
-                // let mut args = arguments.iter();
-                // let first = args.next().unwrap();
-                let first = arguments.first().unwrap();
-                let p = std::fs::exists(first).unwrap();
-                if p == true {
-                    std::env::set_current_dir(first)?;
-                } else {
-                    println!("cd: {}: No such file or directory", first);
+                if let Some(path) = arguments.first() {
+                    if std::env::set_current_dir(path).is_err() {
+                        println!("cd: {}: No such file or directory", path);
+                    }
                 }
             } 
             BuiltinCommands::Echo(arguments) => echo(&arguments),
