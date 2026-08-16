@@ -20,7 +20,11 @@ pub fn run() -> Result<()> {
             },
             BuiltinCommands::Cd(arguments) => {
                 if let Some(path) = arguments.first() {
-                    if std::env::set_current_dir(path).is_err() {
+                    let mut new_path = path.clone();
+                    if new_path =="~" {
+                        new_path = std::env::var("HOME").unwrap();
+                    }
+                    if std::env::set_current_dir(new_path).is_err() {
                         println!("cd: {}: No such file or directory", path);
                     }
                 }
