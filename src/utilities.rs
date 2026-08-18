@@ -51,7 +51,7 @@ pub fn get_user_command() -> Result<BuiltinCommands> {
         }
     } 
     arr.push(my_string.clone());
-
+    arr = arr.into_iter().filter(|v| !v.is_empty()).collect();
     let command = &arr[0];
     let arguments = &arr[1..];
     let command = BuiltinCommands::from((command.to_owned(), arguments.to_owned()));
