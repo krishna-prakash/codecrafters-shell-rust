@@ -1,5 +1,7 @@
 pub mod echo;
 pub mod builtin_types;
+
+#[derive(Debug)]
 pub enum BuiltinCommands {
     Echo(Vec<String>),
     Type(Vec<String>),

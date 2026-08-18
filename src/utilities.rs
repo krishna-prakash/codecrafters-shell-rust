@@ -1,4 +1,4 @@
-use std::{env::{self, split_paths}, fmt::Display, fs::DirEntry, io::{self, Write}, os::unix::fs::MetadataExt, path::PathBuf, process};
+use std::{env::{self, split_paths}, fmt::Display, fs::DirEntry, io::{self, Write}, os::unix::fs::MetadataExt, path::PathBuf, process::{self, Command}};
 
 use anyhow::{Context, Result, bail};
 
@@ -21,11 +21,42 @@ pub fn print_prompt() {
 
 pub fn get_user_command() -> Result<BuiltinCommands> {
     let user_input = get_user_input()?;
-    let mut split_user_input = user_input.split_whitespace();
-    let command = split_user_input.next().unwrap_or(" ").to_owned();
-    let arguments = split_user_input.map(ToOwned::to_owned).collect::<Vec<String>>();
-    let command = BuiltinCommands::from((command, arguments));
-    
+    let mut single_quote = false;
+
+    let mut my_string = String::from("");
+    let mut arr: Vec<String> = vec![];
+    for c in user_input.chars() {
+        if !single_quote {
+            if c == ' ' {
+                arr.push(my_string);
+                my_string = String::from("");
+                continue;
+            } else if c == '\'' {
+                arr.push(my_string);
+                my_string = String::from("");
+                single_quote = true;
+                continue;
+            } else {
+                my_string.push(c);
+            }
+        } else if single_quote {
+            if c == '\'' {
+                arr.push(my_string);
+                my_string = String::from("");
+                single_quote = false;
+                continue;
+            } else {
+                my_string.push(c);
+            }
+        }
+    } 
+    arr.push(my_string.clone());
+
+    let command = &arr[0];
+    let arguments = &arr[1..];
+    let command = BuiltinCommands::from((command.to_owned(), arguments.to_owned()));
+   
+
     Ok(command)
 }
 
