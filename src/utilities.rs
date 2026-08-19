@@ -4,11 +4,6 @@ use anyhow::{Context, Result, bail};
 
 use crate::builtin_commands::{BuiltinCommands};
 
-pub fn get_user_input() -> Result<String> {
-    let mut user_input = String::new();
-    io::stdin().read_line(&mut user_input).context("read user input")?;
-    Ok(user_input.trim().to_string())
-}
 
 pub fn print_error(message: impl Display) {
     eprintln!("{message}");
@@ -18,11 +13,16 @@ pub fn print_prompt() {
     print!("$ ");
     io::stdout().flush().unwrap();
 }
+pub fn get_user_input() -> Result<String> {
+    let mut user_input = String::new();
+    io::stdin().read_line(&mut user_input).context("read user input")?;
+    Ok(user_input.trim().to_string())
+}
 
-pub fn get_user_command() -> Result<BuiltinCommands> {
-    let user_input = get_user_input()?;
+pub fn split_user_input(user_input: String) -> Result<Vec<String>> {
+
     let mut single_quote = false;
-
+    
     let mut my_string = String::from("");
     let mut arr: Vec<String> = vec![];
     for c in user_input.chars() {
@@ -32,8 +32,6 @@ pub fn get_user_command() -> Result<BuiltinCommands> {
                 my_string = String::from("");
                 continue;
             } else if c == '\'' {
-                // arr.push(my_string);
-                // my_string = String::from("");
                 single_quote = true;
                 continue;
             } else {
@@ -41,8 +39,6 @@ pub fn get_user_command() -> Result<BuiltinCommands> {
             }
         } else if single_quote {
             if c == '\'' {
-                // arr.push(my_string);
-                // my_string = String::from("");
                 single_quote = false;
                 continue;
             } else {
@@ -52,6 +48,12 @@ pub fn get_user_command() -> Result<BuiltinCommands> {
     } 
     arr.push(my_string.clone());
     arr = arr.into_iter().filter(|v| !v.is_empty()).collect();
+    Ok(arr)
+}
+
+pub fn get_user_command() -> Result<BuiltinCommands> {
+    let user_input = get_user_input()?;
+    let arr = split_user_input(user_input)?;
     let command = &arr[0];
     let arguments = &arr[1..];
     let command = BuiltinCommands::from((command.to_owned(), arguments.to_owned()));
