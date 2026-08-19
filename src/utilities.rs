@@ -32,8 +32,8 @@ pub fn get_user_command() -> Result<BuiltinCommands> {
                 my_string = String::from("");
                 continue;
             } else if c == '\'' {
-                arr.push(my_string);
-                my_string = String::from("");
+                // arr.push(my_string);
+                // my_string = String::from("");
                 single_quote = true;
                 continue;
             } else {
@@ -41,8 +41,8 @@ pub fn get_user_command() -> Result<BuiltinCommands> {
             }
         } else if single_quote {
             if c == '\'' {
-                arr.push(my_string);
-                my_string = String::from("");
+                // arr.push(my_string);
+                // my_string = String::from("");
                 single_quote = false;
                 continue;
             } else {
